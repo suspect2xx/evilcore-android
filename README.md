@@ -1,15 +1,17 @@
 # EvilCore Android
 
-Minimalist VLESS VPN client for Android built with Kotlin, Jetpack Compose, and `Xray-core` (`AndroidLibXrayLite`).
+**Language:** English | [Русский](README.ru.md) · [Security & Transparency](SECURITY.md) · [Verification Checklist](CHECK.md)
+
+Minimalist open-source VLESS VPN client for Android built with Kotlin, Jetpack Compose, and `Xray-core` (`AndroidLibXrayLite`).
 
 ## Features
 
-- **VLESS** over TCP, gRPC, WebSocket, and **XHTTP** (`none`, `tls`, `reality`)
+- **VLESS** over **TCP**, **gRPC**, **WebSocket**, and **XHTTP** (`none`, `tls`, `reality`)
 - Subscription import via URL, clipboard, QR code, or `evilcore://add` deep link
-- TCP ping and automatic best-server selection + in-tunnel URL test
-- Split tunneling (domain/IP/CIDR bypass + per-app bypass)
+- TCP ping, in-tunnel URL test, and automatic best-server selection
+- Split tunneling: domain/IP/CIDR bypass + per-app bypass (`addDisallowedApplication`)
 - Quick Settings tile and live traffic notification
-- Dark/light theme, RU/EN localization
+- Dark/light theme, winter snowfall & garland overlay, RU/EN localization
 
 ## Requirements
 
@@ -19,14 +21,19 @@ Minimalist VLESS VPN client for Android built with Kotlin, Jetpack Compose, and 
 
 ## Build
 
-Fetch `libv2ray.aar` into `app/libs/` and build:
+1. Download `libv2ray.aar` into `app/libs/`:
 
 ```powershell
 .\scripts\fetch-libxray.ps1
-.\gradlew.bat assembleDebug
 ```
 
-### Release signing
+2. Run unit tests and build the debug APK:
+
+```powershell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+### Release Signing
 
 Configure signing in `local.properties` (never commit this file):
 
@@ -37,7 +44,11 @@ evilcore.keyAlias=...
 evilcore.keyPassword=...
 ```
 
-Or pass `EVILCORE_KEYSTORE`, `EVILCORE_KEYSTORE_PASSWORD`, `EVILCORE_KEY_ALIAS`, `EVILCORE_KEY_PASSWORD` via environment variables.
+Or pass `EVILCORE_KEYSTORE`, `EVILCORE_KEYSTORE_PASSWORD`, `EVILCORE_KEY_ALIAS`, `EVILCORE_KEY_PASSWORD` via environment variables, then run:
+
+```powershell
+.\gradlew.bat assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
+```
 
 ## License
 
