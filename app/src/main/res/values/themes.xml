@@ -1,0 +1,6 @@
+﻿<resources>
+    <style name="Theme.EvilCore" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#101012</item>
+        <item name="android:navigationBarColor">#101012</item>
+    </style>
+</resources>

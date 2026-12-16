@@ -1,0 +1,12 @@
+# Signing secrets and build outputs (never commit)
+local.properties
+keystore/
+*.jks
+*.keystore
+app/libs/*.aar
+
+.gradle/
+.idea/
+.kotlin/
+build/
+app/build/

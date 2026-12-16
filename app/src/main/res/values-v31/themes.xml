@@ -1,0 +1,9 @@
+﻿<resources>
+    <style name="Theme.EvilCore" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#101012</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:windowSplashScreenAnimationDuration">200</item>
+        <item name="android:statusBarColor">#101012</item>
+        <item name="android:navigationBarColor">#101012</item>
+    </style>
+</resources>
