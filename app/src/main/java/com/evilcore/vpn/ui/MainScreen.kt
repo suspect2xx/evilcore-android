@@ -4,8 +4,11 @@ import android.app.Activity
 import android.content.ClipboardManager
 import android.content.Intent
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.List
@@ -161,12 +164,25 @@ fun EvilCoreApp(
                     }
                 }
             ) { padding ->
-                Column(
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(padding)
-                        .padding(horizontal = 16.dp, vertical = 14.dp)
                 ) {
+                    SnowfallBackground(
+                        modifier = Modifier.fillMaxSize(),
+                        flakeCount = if (settings.performanceMode) 28 else 48
+                    )
+                    FestiveGarland(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(28.dp)
+                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(start = 16.dp, end = 16.dp, top = 26.dp, bottom = 14.dp)
+                    ) {
                     val tabContent: @Composable (Int) -> Unit = { activeTab ->
                         when (activeTab) {
                             0 -> HomeTab(
@@ -250,11 +266,12 @@ fun EvilCoreApp(
                             4 -> AboutTab()
                         }
                     }
-                    if (settings.performanceMode) {
-                        tabContent(tab)
-                    } else {
-                        AnimatedContent(targetState = tab, label = "tab_switch") { targetTab ->
-                            tabContent(targetTab)
+                        if (settings.performanceMode) {
+                            tabContent(tab)
+                        } else {
+                            AnimatedContent(targetState = tab, label = "tab_switch") { targetTab ->
+                                tabContent(targetTab)
+                            }
                         }
                     }
                 }
